@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8b6cc"><meta name="description" content="Uma revelação de amiga secreta em várias eras.">
+<title>Minha amiga secreta ✿ The Eras Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<div class="topline">✦ UMA HISTÓRIA EM VÁRIAS ERAS ✦</div>
+<header class="nav"><a class="brand" href="#inicio">secret <i>era</i> <span>✿</span></a><span class="nav-note">feito com carinho & um pouquinho de drama ♡</span><a class="nav-link" href="#pistas">COMEÇAR A DESCOBRIR ↗</a></header>
+<main id="inicio">
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><span>✦</span> THE SECRET FRIEND EDITION <span>✦</span></div><h1>Ela está na sua<br><em>secret era.</em></h1><p>Uma garota, muitas eras e uma revelação especial. Junte as pistas e descubra quem é a minha amiga secreta!</p><a class="button" href="#pistas">COMEÇAR A DESCOBRIR <span>↗</span></a><div class="hero-foot">♡ &nbsp; uma pista de cada vez &nbsp; ♡</div></div>
+<div class="collage" aria-label="Colagem de adesivos representando os gostos da amiga secreta"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="paper"><span class="tape"></span><span class="paper-small">UMA SWIFTIE EM</span><strong>todas as<br><em>eras.</em></strong><div class="paper-stars">✦ ✧ ✦</div><span class="paper-bottom">e essa história é sobre ela ♡</span></div><div class="sticker steth">🩺<small>future pediatra</small></div><div class="sticker book">📚<small>drama club</small></div><div class="sticker lips">💄<small>beauty era</small></div><div class="sticker heart">💗</div><div class="spark s1">✳</div><div class="spark s2">✦</div><div class="spark s3">✧</div><div class="hand-note">pistas, brilhos<br>& coração! ↗</div></div></section>
+<section id="pistas" class="clues"><div class="section-intro"><span class="overline">CAPÍTULO 01 / AS PISTAS</span><h2>It's a <em>clue story.</em> ♡</h2><p>Toque nos adesivos para conhecer cada pedacinho dela.</p></div><div class="cards">
+<button v-for="(clue, index) in clues" :key="index" class="card" :class="[clue.color, { visited: visited.includes(index) }]" @click="openClue(index)"><span class="card-number">PISTA 0{{ index + 1 }}</span><span class="card-icon">{{ clue.icon }}</span><strong>{{ clue.heading }}<br><em>{{ clue.era }}</em></strong><span class="card-action">TOQUE PARA ABRIR ↗</span></button>
+</div><p class="count" aria-live="polite">{{ visited.length }} de 5 pistas descobertas ✦</p></section>
+
+</main>
+<footer><span class="brand">secret <i>era</i> ✿</span><span>feito com carinho, glitter imaginário e muito amor ♡</span><span>FIM... OU SÓ O COMEÇO? ✦</span></footer>
+<dialog id="modal" @click="closeOnBackdrop"><button class="close" aria-label="Fechar" @click="closeClue">×</button><span class="modal-star">✳</span><span class="overline">UMA PISTA PARA VOCÊ</span><h2>{{ activeClue.title }}</h2><p>{{ activeClue.text }}</p><button class="modal-button" @click="closeClue">CONTINUAR DESCOBRINDO ↗</button></dialog>
+</div><script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script><script src="script.js"></script>
+</body></html>
