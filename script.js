@@ -2,25 +2,47 @@ const { createApp } = Vue;
 
 createApp({
   data() {
+    const symbols = ['♡', '✦', '✿', '☾', '♡', '✦', '✿', '☾'];
+    for (let i = symbols.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [symbols[i], symbols[j]] = [symbols[j], symbols[i]];
+    }
     return {
-      visited: [],
-      activeClue: {},
-      clues: [
-        { color: 'c1', icon: '🩺', heading: 'the caring', era: 'era', title: 'Um coração que cuida 🩺', text: 'O próximo capítulo promete uma rotina de jaleco e muitos aprendizados. No futuro, seu coração aponta para cuidar de gente bem pequenininha. ♡' },
-        { color: 'c2', icon: '📚', heading: 'the reader', era: 'era', title: 'Entre páginas e emoções 📚', text: 'Para ela, uma boa história é daquelas que apertam o coração. Se houver lágrimas e reviravoltas, melhor ainda. ✧' },
-        { color: 'c3', icon: '💄', heading: 'the sparkling', era: 'era', title: 'Um toque de brilho 💄', text: 'Seu mundo tem cor, um toque de rosa e uma nécessaire cheia de pequenos tesouros. O autocuidado também faz parte do ritual. ✨' },
-        { color: 'c4', icon: '☀️', heading: 'the sunshine', era: 'era', title: 'Sol e histórias ☀️', text: 'Tem raízes em terras de muito sol e uma história quase épica envolvendo um certo exército. Sobreviveu para contar! ♡' },
-        { color: 'c5', icon: '🪩', heading: 'the fearless', era: 'era', title: 'Uma trilha sonora especial 🪩', text: 'Desde pequena, uma certa compositora acompanha suas fases. Ela conhece bem o poder de transformar sentimentos em canções. ♡' }
+      memory: symbols.map(symbol => ({ symbol, open: false, matched: false })),
+      selected: [], busy: false, answer: '', wordDone: false, wordError: false, scratched: [],
+      hints: [
+        'Bilhete 01: Ela gosta de histórias capazes de apertar o coração — e não dispensa uma boa dose de emoção. ♡',
+        'Bilhete 02: Em breve, uma nova rotina vai aproximá-la de um sonho: cuidar de gente bem pequenininha. ✧',
+        'Bilhete 03: Suas raízes têm muito sol; sua trilha sonora atravessa várias eras. E, entre cores e pequenos rituais, ela encontra seu brilho. ✨'
       ]
     };
   },
+  computed: { memoryDone() { return this.memory.every(card => card.matched); } },
   methods: {
-    openClue(index) {
-      if (!this.visited.includes(index)) this.visited.push(index);
-      this.activeClue = this.clues[index];
-      document.querySelector('#modal').showModal();
+    flip(i) {
+      const card = this.memory[i];
+      if (this.busy || card.open || card.matched) return;
+      card.open = true;
+      this.selected.push(i);
+      if (this.selected.length !== 2) return;
+      const [a, b] = this.selected;
+      if (this.memory[a].symbol === this.memory[b].symbol) {
+        this.memory[a].matched = this.memory[b].matched = true;
+        this.selected = [];
+      } else {
+        this.busy = true;
+        setTimeout(() => { this.memory[a].open = this.memory[b].open = false; this.selected = []; this.busy = false; }, 800);
+      }
     },
-    closeClue() { document.querySelector('#modal').close(); },
-    closeOnBackdrop(event) { if (event.target === event.currentTarget) this.closeClue(); }
+    checkWord() {
+      this.wordDone = this.answer.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === 'cuidar';
+      this.wordError = !this.wordDone;
+    },
+    scratch(n) { if (!this.scratched.includes(Number(n))) this.scratched.push(Number(n)); },
+    scratchMove(event) {
+      if (event.pointerType === 'mouse' && event.buttons !== 1) return;
+      const tile = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-tile]');
+      if (tile) this.scratch(tile.dataset.tile);
+    }
   }
 }).mount('#app');
